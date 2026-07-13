@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "causal-emergence-lab"
+version = "0.2.1"
+description = "Evidence-linked Causal Emergence 2.0 analysis for complex temporal data."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Thomas Hampton", email = "ThomasRHampton@gmail.com" },
+  { name = "causal-emergence-lab contributors" }
+]
+keywords = [
+  "causal emergence",
+  "causal emergence 2.0",
+  "complex systems",
+  "narrative analysis",
+  "Markov chains",
+  "transition probability matrices",
+  "coarse graining"
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering"
+]
+dependencies = ["jsonschema>=4.22"]
+
+[project.scripts]
+cel = "causal_emergence_lab.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/tsauce32/causal-emergence-lab"
+Repository = "https://github.com/tsauce32/causal-emergence-lab"
+Issues = "https://github.com/tsauce32/causal-emergence-lab/issues"
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.8"]
+tabular = ["pandas>=2.0", "polars>=0.20", "pyarrow>=14.0"]
+dev = ["build>=1", "pytest>=8", "tomli>=2.0; python_version < '3.11'"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+causal_emergence_lab = ["data/*.json", "schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
